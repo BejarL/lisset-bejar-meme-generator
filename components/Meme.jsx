@@ -39,7 +39,7 @@ export default function Meme() {
                 if (isMounted) {
                     setAllMemes(validMemes)
                 }
-            } catch (error) {
+            } catch {
                 if (isMounted) {
                     setError("Could not load meme images. Please refresh the page to try again.")
                 }
@@ -103,12 +103,17 @@ export default function Meme() {
                     onClick={getMemeImage}
                     disabled={isLoading || allMemes.length === 0}
                 >
-                    {isLoading ? "Loading meme images..." : "Get a new meme image 🖼"}
+                    Get a new meme image 🖼
                 </button>
             </div>
+            {isLoading && <p role="status">Loading meme images...</p>}
             {error && <p role="alert">{error}</p>}
             <div className="meme">
-                <img src={meme.randomImage} className="meme-image" alt="Selected meme template" />
+                <img
+                    src={meme.randomImage}
+                    className="meme-image"
+                    alt="Selected meme template"
+                />
                 <h2 className="meme-text top">{meme.topText}</h2>
                 <h2 className="meme-text bottom">{meme.bottomText}</h2>
             </div>
